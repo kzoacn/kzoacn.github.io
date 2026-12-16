@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Some Progress on the Discrete Logarithm Problem · Kaiyi Zhang</title>
+<meta name="author" content="Kaiyi Zhang">
+<meta name="description" content="How I used AI to investigate classical discrete logarithm algorithms for general finite fields, binary fields, and elliptic curves, with links to the papers and redacted research conversations.">
+<link rel="canonical" href="https://www.kaiyizhang.com/articles/discrete-logarithms.html">
+<style>
+  body { margin: 0 auto; padding: 2rem clamp(1.2rem, 5vw, 4rem) 4rem; max-width: 40em;
+         color: #202124; font: 1.16rem/1.62 Georgia, "Times New Roman", serif; }
+  nav, .references, footer { font: 0.94rem/1.55 system-ui, sans-serif; }
+  h1 { margin: 1.8rem 0 1.25rem; font-size: clamp(2rem, 4.7vw, 2.65rem);
+       line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+  a { color: #124fa0; text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
+  a:visited { color: #653e8b; }
+  a:hover, a:focus-visible { text-decoration-thickness: 2px; }
+  p { margin: 1.1em 0; }
+  .references { margin: 1.35rem 0 1.7rem; }
+  code { font-size: 0.87em; }
+  math { font-size: 1.02em; }
+  blockquote { margin: 1.55rem 0; padding: 0.1rem 1.2rem; border-left: 3px solid #355a85; }
+  blockquote p { margin: 0; }
+  ol { padding-left: 1.6em; }
+  li + li { margin-top: 0.42em; }
+  hr { margin: 2.5rem 0 1.2rem; border: none; border-top: 1px solid #ccd1d9; }
+  @media (max-width: 500px) {
+    body { padding-top: 1.3rem; font-size: 1.08rem; }
+    h1 { margin-top: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<nav><a href="../">Kaiyi Zhang</a> / Articles</nav>
+<main>
+<article>
+<h1>Some Progress on the Discrete Logarithm Problem</h1>
+
+<p><em>I wrote this whole piece by hand, the old-fashioned way. It’s adapted from a post on the Shuiyuan forum.</em></p>
+
+<p class="references"><a href="https://picx.zhimg.com/80/v2-f5068f447b9dd703bd7df0afa2220f46_1440w.png?source=ccfced1a" aria-label="Shared ChatGPT conversation image on Zhihu">Image</a> · <a href="https://chatgpt.com/share/6b2247d6-2efc-83ea-a0cd-13a3ec3bc245">Shared ChatGPT conversation</a></p>
+
+<p>I’ve long been interested in integer factorization and the discrete logarithm problem. I spent much of my PhD working in a field called post-quantum cryptography. The premise was that we’d soon have large-scale, low-noise quantum computers. On such machines, Shor’s algorithm would make short work of both factoring integers and computing discrete logarithms.</p>
+
+<p>By the time I finished my PhD, though, machines like that still seemed a long way off. So as a postdoc, I decided to try to crack both problems with classical algorithms. I spent 2025 learning a bit more. Then came 2026 and, as we all know, the AI revolution. In May, I finally got with the times and started using AI heavily. Some of the news left me so stunned I practically collapsed into my chair.</p>
+
+<p>Recent AI breakthroughs in mathematics have sent shock waves through cryptography. On December 5, OpenAI and Anthropic issued a joint statement saying they’d found weaknesses in cryptographic schemes in use today. Rumor had it that the schemes in question involved elliptic curve cryptography (ECC). But I’d just been to ASIACRYPT, held December 7–10, and from what I could gather there, hardly anyone in academia knew the details.</p>
+
+<p>For more on that, see my answer on Zhihu to <a href="https://www.zhihu.com/question/2112729928483578573/answer/2112740898685579966">“What do you make of OpenAI and Anthropic’s joint statement on recent advances in cryptography?”</a></p>
+
+<p>GPT 6.3 Astra came out on December 11. On launch day, I noticed that 6.3 seemed to have taken another big leap in math. Between then and December 15, when my account was banned, I got several results in cryptanalysis with GPT’s help. They all concerned the discrete logarithm problem in cryptography and computational number theory.</p>
+
+<p>GPT was ridiculously good. I’d tried all these problems with several earlier versions of GPT, but this was the first time I’d gotten substantial results. Throughout the project, I used GPT’s new <code>persistent</code> mode in Codex, enabled 32 subagents, and set the context window to 500,000 tokens. I used no custom skills. I went through two usage resets on the &#36;200 Pro plan. Factoring in OpenAI’s 3× promotion, I’d put my total usage at roughly nine times the usual weekly limit.</p>
+
+<p>In the prompt that led to the first breakthrough, I drew on my own experience to make one crucial request.</p>
+
+<blockquote><p>Find an <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>[</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo>]</mo></math>-time algorithm for discrete logarithms that makes no use whatsoever of smoothness.</p></blockquote>
+
+<p>The quadratic sieve (QS) and the general number field sieve (GNFS) for integer factorization are both smoothness-based methods. So is index calculus for discrete logarithms. After studying these methods and discussing them with others, I came to see this line of research as a dead end.</p>
+
+<p>The fundamental difficulty is that you need to find a special kind of structure in which the density of smooth elements is as high as possible. These are elements that can be written as products of small factors. I think we’ve pushed this idea as far as it will go.</p>
+
+<p>I’ve asked GPT many times how to find such a structure. I’ve also noticed that Google and plenty of other groups are still hard at work on it. But if you can’t find a structure that good, you can’t find it. As far as I’m concerned, it’s a dead end. I went into more detail in my 2025 Zhihu article <a href="https://zhuanlan.zhihu.com/p/1944006063780234794">“Why We Should Be Confident That an Efficient Classical Algorithm for Integer Factorization Exists”</a>.</p>
+
+<p><strong>I knew the conventional approach was a dead end. I think that was my biggest contribution as a human expert. But I had no idea where else to look.</strong> I’d asked GPT for help with that many times, too.</p>
+
+<p>This time, though, it took just ten hours to come up with a completely new algorithm for computing discrete logarithms in finite fields. Its running time is <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>[</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo>,</mo><mn>2</mn><msqrt><mn>6</mn></msqrt><mo>]</mo></math>. It’s based on a technique called lattice Gaussian sums, which I can’t make heads or tails of. It’s slower than existing index calculus algorithms, but the idea behind it is entirely new.</p>
+
+<p class="references"><a href="https://hexagonmath.org/2612.01628v2">Deterministic discrete logarithms in finite fields via lattice Gaussian sums · Hexagon</a> · <a href="https://picx.zhimg.com/80/v2-05488f33d5527ee19e20009ce9dfa625_1440w.png?source=ccfced1a" aria-label="Lattice Gaussian sums paper image on Zhihu">Image</a></p>
+
+<p>That result took me by surprise, so I started working on several related problems in parallel. One was integer factorization. I got nowhere with that one.</p>
+
+<p>The discrete logarithm problem comes in many flavors depending on the group you’re working in. The two biggest families are the multiplicative groups of finite fields and the groups of points on elliptic curves.</p>
+
+<p>For finite fields, we can draw a rough distinction between fields of small characteristic, such as <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">𝔽</mi><msup><mn>2</mn><mi>n</mi></msup></msub></math>, and general prime fields <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="normal">𝔽</mi><mi>p</mi></msub></math>. We already have quasipolynomial-time algorithms for the former and <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>[</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>3</mn><mo>]</mo></math>-time index calculus algorithms for the latter. There are several ways to classify elliptic curves, too. One is by the finite field over which they’re defined.</p>
+
+<p>I ended up exploring three cases in parallel, starting with the one I knew would be easiest.</p>
+
+<ol>
+  <li>Finite fields of characteristic two.</li>
+  <li>Elliptic curves over finite fields of characteristic two. These curves were once thought to be insecure, but no new algorithm had emerged for them.</li>
+  <li>Elliptic curves in general.</li>
+</ol>
+
+<p>Sure enough, a few hours later I had a polynomial-time algorithm for computing discrete logarithms in finite fields of characteristic two. The best result humans had come up with was the <a href="https://doi.org/10.1007/978-3-642-55220-5_1" title="Barbulescu–Gaudry–Joux–Thomé (BGJT) · A Heuristic Quasi-Polynomial Algorithm for Discrete Logarithm in Finite Fields of Small Characteristic">heuristic quasipolynomial-time algorithm</a> that Razvan Barbulescu, Pierrick Gaudry, Antoine Joux, and Emmanuel Thomé (BGJT) presented at EUROCRYPT 2014. Rigorous proofs followed, first from Kleinjung and Wesolowski and later from Lido. More recently, Google obtained a sub-quasipolynomial-time algorithm.</p>
+
+<p>Virtually no mainstream cryptographic scheme today relies on the hardness of discrete logarithms in finite fields of characteristic two, so this algorithm should have very little impact on real-world cybersecurity.</p>
+
+<p class="references"><a href="https://hexagonmath.org/2612.02475v1">A deterministic polynomial-time algorithm for discrete logarithms in finite fields of characteristic two · Hexagon</a> · <a href="https://pic1.zhimg.com/80/v2-85c228dd0301ce8a8c5027cb3c55440e_1440w.png?source=ccfced1a" aria-label="Characteristic two paper image on Zhihu">Image</a></p>
+
+<p>That leaves elliptic curves. Both the characteristic-two case and the general case yielded <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>[</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo>]</mo></math>-time algorithms, with a better constant <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math> in characteristic two. I eventually combined the two results into a single paper presenting the first <strong>publicly disclosed</strong> algorithm for the elliptic curve discrete logarithm problem with an asymptotic running time of <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>[</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo>]</mo></math>.</p>
+
+<p>This is a theoretical result. For a 256-bit elliptic curve, plugging the numbers into <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>[</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo>,</mo><msqrt><mn>12</mn></msqrt><mo>]</mo></math> gives a very rough estimate of <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mn>2</mn><mn>151</mn></msup></math> operations for an attack. At that size, the algorithm still doesn’t beat Pollard’s rho, which takes about <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mn>2</mn><mn>128</mn></msup></math> operations.</p>
+
+<p class="references"><a href="https://hexagonmath.org/2612.02490v1">Elliptic Curve Discrete Logarithms in L[1/2] Time · Hexagon</a> · <a href="https://picx.zhimg.com/80/v2-0c3043be31341142acade14d217d4a3c_1440w.png?source=ccfced1a" aria-label="Elliptic curve paper image on Zhihu">Image</a></p>
+
+<p>I spent the rest of the time polishing the papers and looking for better algorithms, until my account was banned on the morning of December 15. I quickly switched to another account and pulled together the existing literature. After some discussion that evening, I got the go-ahead to publish the elliptic curve results, which could have indirect consequences in the real world.</p>
+
+<p>I’m particularly fond of these results. If you’d like to judge their correctness and significance for yourself, you can check the Lean proofs and ask AI for its take.</p>
+
+<p>These results also give me good reason to believe that frontier AI companies such as OpenAI and Anthropic have long since found more efficient ways to attack cryptographic schemes in use today. I suspect they simply haven’t published them.</p>
+
+<p>My personal recommendation is to start moving to new cryptographic algorithms as soon as possible. In the short term, one option is to use longer keys with conventional schemes, for instance RSA-3072 or ECC with the P-384 curve. In the longer term, consider migrating to post-quantum cryptographic algorithms based on entirely different hardness assumptions.</p>
+
+<p>I’ve shared the redacted conversation transcripts on GitHub in <a href="https://github.com/kzoacn/math/tree/main/transcripts/en">English</a> and <a href="https://github.com/kzoacn/math/tree/main/transcripts">the original Chinese</a>. I hope they’re useful to my fellow AI pilots.</p>
+
+<hr>
+
+<footer><a href="https://zhuanlan.zhihu.com/p/2116564396357043113">Original Chinese article on Zhihu</a></footer>
+</article>
+</main>
+</body>
+</html>
