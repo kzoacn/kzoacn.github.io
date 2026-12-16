@@ -39,7 +39,7 @@
 
 <p><em>I wrote this whole piece by hand, the old-fashioned way. It’s adapted from a post on the Shuiyuan forum.</em></p>
 
-<p class="references"><a href="https://picx.zhimg.com/80/v2-f5068f447b9dd703bd7df0afa2220f46_1440w.png?source=ccfced1a" aria-label="Shared ChatGPT conversation image on Zhihu">Image</a> · <a href="https://chatgpt.com/share/6b2247d6-2efc-83ea-a0cd-13a3ec3bc245">Shared ChatGPT conversation</a></p>
+<p class="references"><a href="https://chatgpt.com/share/6b227484-86a0-83ea-a91b-cc6a3071d124">Shared ChatGPT conversation</a></p>
 
 <p>I’ve long been interested in integer factorization and the discrete logarithm problem. I spent much of my PhD working in a field called post-quantum cryptography. The premise was that we’d soon have large-scale, low-noise quantum computers. On such machines, Shor’s algorithm would make short work of both factoring integers and computing discrete logarithms.</p>
 
@@ -67,7 +67,7 @@
 
 <p>This time, though, it took just ten hours to come up with a completely new algorithm for computing discrete logarithms in finite fields. Its running time is <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>[</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo>,</mo><mn>2</mn><msqrt><mn>6</mn></msqrt><mo>]</mo></math>. It’s based on a technique called lattice Gaussian sums, which I can’t make heads or tails of. It’s slower than existing index calculus algorithms, but the idea behind it is entirely new.</p>
 
-<p class="references"><a href="https://hexagonmath.org/2612.01628v2">Deterministic discrete logarithms in finite fields via lattice Gaussian sums · Hexagon</a> · <a href="https://picx.zhimg.com/80/v2-05488f33d5527ee19e20009ce9dfa625_1440w.png?source=ccfced1a" aria-label="Lattice Gaussian sums paper image on Zhihu">Image</a></p>
+<p class="references"><a href="https://hexagonmath.org/2612.01628v2">Deterministic discrete logarithms in finite fields via lattice Gaussian sums · Hexagon</a></p>
 
 <p>That result took me by surprise, so I started working on several related problems in parallel. One was integer factorization. I got nowhere with that one.</p>
 
@@ -87,13 +87,13 @@
 
 <p>Virtually no mainstream cryptographic scheme today relies on the hardness of discrete logarithms in finite fields of characteristic two, so this algorithm should have very little impact on real-world cybersecurity.</p>
 
-<p class="references"><a href="https://hexagonmath.org/2612.02475v1">A deterministic polynomial-time algorithm for discrete logarithms in finite fields of characteristic two · Hexagon</a> · <a href="https://pic1.zhimg.com/80/v2-85c228dd0301ce8a8c5027cb3c55440e_1440w.png?source=ccfced1a" aria-label="Characteristic two paper image on Zhihu">Image</a></p>
+<p class="references"><a href="https://hexagonmath.org/2612.02475v1">A deterministic polynomial-time algorithm for discrete logarithms in finite fields of characteristic two · Hexagon</a></p>
 
 <p>That leaves elliptic curves. Both the characteristic-two case and the general case yielded <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>[</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo>]</mo></math>-time algorithms, with a better constant <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>c</mi></math> in characteristic two. I eventually combined the two results into a single paper presenting the first <strong>publicly disclosed</strong> algorithm for the elliptic curve discrete logarithm problem with an asymptotic running time of <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>[</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo>]</mo></math>.</p>
 
 <p>This is a theoretical result. For a 256-bit elliptic curve, plugging the numbers into <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>L</mi><mo>[</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn><mo>,</mo><msqrt><mn>12</mn></msqrt><mo>]</mo></math> gives a very rough estimate of <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mn>2</mn><mn>151</mn></msup></math> operations for an attack. At that size, the algorithm still doesn’t beat Pollard’s rho, which takes about <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mn>2</mn><mn>128</mn></msup></math> operations.</p>
 
-<p class="references"><a href="https://hexagonmath.org/2612.02490v1">Elliptic Curve Discrete Logarithms in L[1/2] Time · Hexagon</a> · <a href="https://picx.zhimg.com/80/v2-0c3043be31341142acade14d217d4a3c_1440w.png?source=ccfced1a" aria-label="Elliptic curve paper image on Zhihu">Image</a></p>
+<p class="references"><a href="https://hexagonmath.org/2612.02490v1">Elliptic Curve Discrete Logarithms in L[1/2] Time · Hexagon</a></p>
 
 <p>I spent the rest of the time polishing the papers and looking for better algorithms, until my account was banned on the morning of December 15. I quickly switched to another account and pulled together the existing literature. After some discussion that evening, I got the go-ahead to publish the elliptic curve results, which could have indirect consequences in the real world.</p>
 
